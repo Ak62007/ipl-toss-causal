@@ -1,0 +1,16 @@
+| Q   | Component                    | The question you ask yourself                                                                                                                                                                        |
+| --- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **Is it causal at all?**     | Yes!, This is definately a causal question, Because we are trying to answer does the choice of fielding or batting effects the match outcome.                                                        |
+| 2   | **Population / unit**        | The treatment will be given to each individual match, and One row of the data represents one match                                                                                                   |
+| 3   | **Time zero**                | Time Zero for this project or causal question would be before the captian of the side who won the toss choose to either field or bat.                                                                |
+| 4   | **Treatment and comparator** | Treatment is choose to bat first and comparator is choose to field first.                                                                                                                            |
+| 5   | **Outcome**                  | Outcome is simple, The result of the match, Who won and who lost. And was of now i can say we will only consider matches which were started and finished with a result.                              |
+| 6   | **Estimand**                 | I think for this project i am interested to find out both ATE and ATT.                                                                                                                               |
+| 7   | **Ideal experiment**         | The ideal experiment would have been if i could have been able to assign randomly in every match in the data what the captian is going to choose to field or to bat first. and then see the results. |
+| 8   | **Gap analysis**             | Actually i have not seen the data till now, SO it's hard to say till now, once i seee the data it will be easier to say.                                                                             |
+
+Q1: Outcome framing. Which should the outcome be:
+-> I think the outcome is the team who got the treatment i.e choose to bat did they won the match or lost the match.
+
+Q2: "the toss winner won the match", or "the team batting first won"? Are these the same question?
+-> does the toss winner won the match is a random experiment question cause winning or losing the toss is based on coin toss so it is random. we can answer by just calculating simple avgs, But the question 'the team batting first won' is a causal question and the treatment assignment is not random here. The choice of to field or to bat is nort random, it is based on many things that captian considers before taking that decision.
