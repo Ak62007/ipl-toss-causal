@@ -39,6 +39,13 @@ Rule: merge two names only if they are the **same physical ground**, because ven
 | Same ground listed under two cities (Bangalore/Bengaluru, Mumbai/Navi Mumbai, Mohali/New Chandigarh) | One city per venue: Bengaluru, Navi Mumbai, New Chandigarh | City will be used to work out the home team |
 | Seasons labelled `2007/08`, `2009/10`, `2020/21` | Use the year from the match date: 2008, 2010, 2020 | Each IPL season in the data falls within one calendar year |
 
+## Columns
+
+| Problem | Decision | Why |
+|---|---|---|
+| `gender`, `match_type` and `overs` never vary | Drop from `matches_clean.csv` | Same value in every match. `overs` is also the scheduled length, not the actual one |
+| `winner` is empty for the 16 super-over matches | Add `match_winner`, which uses the super-over winner for them | Elo and the Phase 6 rerun need a winner for every match. Comparing with an empty value would silently count as a loss |
+
 ## Which matches are excluded
 
 This applies the rule set in [00_framing.md](00_framing.md). Excluded matches stay in `matches_clean.csv` with a flag, except no-results, and are still used for Elo.
