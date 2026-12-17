@@ -2,7 +2,7 @@
 
 Every choice that changes the data, and why it was made. New decisions go at the bottom of their section with a date.
 
-All decisions below were made on 2026-12-15, before comparing the toss decision (T) with the match result (Y).
+Unless a section gives another date, these decisions were made on 2026-12-15. All of them were made before comparing the toss decision (T) with the match result (Y).
 
 ## Teams
 
@@ -45,6 +45,18 @@ Rule: merge two names only if they are the **same physical ground**, because ven
 |---|---|---|
 | `gender`, `match_type` and `overs` never vary | Drop from `matches_clean.csv` | Same value in every match. `overs` is also the scheduled length, not the actual one |
 | `winner` is empty for the 16 super-over matches | Add `match_winner`, which uses the super-over winner for them | Elo and the Phase 6 rerun need a winner for every match. Comparing with an empty value would silently count as a loss |
+
+## Covariates
+
+Made on 2026-12-17. Rule: a covariate may only use information available **before** the toss.
+
+| Topic | Decision | Why |
+|---|---|---|
+| Home team | Only each team's main home city counts. `home_adv` is +1 if the toss winner is at home, -1 if the opponent is, 0 otherwise | Simple, clear rule. Games in second home cities (such as Guwahati or Dharamsala) count as neutral |
+| Mumbai in 2022 | Keep the same rule | Almost the whole season was played in Mumbai, Navi Mumbai and Pune, so `home_adv` may overstate Mumbai Indians' advantage that year |
+| Team strength | Elo rating: every team starts at 1500, K = 20, and the rating is saved before the match result is used | One number per team that only uses earlier matches. K = 20 is a common choice, fixed before seeing any results |
+| Venue chasing record | (earlier chasing wins + 5) / (earlier matches + 10) | Starts every venue at 50%, so venues with few earlier matches do not get extreme values |
+| Day or night match | Leave out for now | The data has no start times. Day/night, dew, the forecast and the pitch stay on the list of unmeasured confounders, to be handled in the Phase 6 sensitivity analysis |
 
 ## Which matches are excluded
 
